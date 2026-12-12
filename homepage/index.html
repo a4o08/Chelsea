@@ -9,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Parisienne&display=swap">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light;
   --bone-50:#FAF6EF;--bone-100:#F3ECE0;--sand:#E7DCC9;--khaki:#D2C2A6;--taupe:#8C7B63;--bark:#4E4232;--ink:#221C15;
   --sage-100:#E4E8DA;--sage-300:#B9C2A2;--sage:#8C9A73;--sage-700:#5C6948;--clay:#B57E5C;--clay-600:#9C674A;--ochre:#B8924B;
-  --bg:light-dark(var(--bone-100),#1B1611);--wall:light-dark(#ECE4D6,#26201A);--card:light-dark(var(--bone-50),#231D17);
+  --bg:var(--bone-50);--wall:var(--bone-100);--card:#FFFDF9;
   --t-strong:light-dark(var(--ink),#F3ECE0);--t-body:light-dark(var(--bark),#D9CFBF);--t-muted:light-dark(var(--taupe),#A8987F);
   --line:light-dark(rgba(52,44,34,.14),rgba(250,246,239,.14));--sage-band:light-dark(var(--sage-100),#262B1E);--sage-ink:light-dark(var(--sage-700),var(--sage-300));
   --serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif;--script:'Parisienne','Snell Roundhand',cursive;
@@ -20,7 +20,6 @@
   --shadow:0 2px 4px rgba(52,44,34,.08),0 18px 40px -12px rgba(52,44,34,.28);
   --print:0 3px 6px rgba(34,28,21,.12),0 30px 60px -18px rgba(34,28,21,.45);
   --g:max(5vw,16px)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--t-body);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -34,8 +33,8 @@ p{margin:0}
 :focus-visible{outline:2px solid var(--sage);outline-offset:3px}
 
 /* ---------- header ---------- */
-.hd{position:absolute;inset:0 0 auto;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px var(--g);color:var(--bone-50);transition:color .8s var(--ease)}
-[data-s=print] .hd{color:var(--t-strong)}
+.hd{position:absolute;inset:0 0 auto;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px var(--g);color:var(--t-strong);transition:color .8s var(--ease)}
+[data-s=vf] .hd,[data-s=shot] .hd{color:var(--bone-50);text-shadow:0 1px 12px rgba(34,28,21,.35)}
 .mark{display:flex;align-items:baseline;gap:9px;text-decoration:none;white-space:nowrap}
 .mark b{font:400 34px/1 var(--script)}
 .mark span{font-size:11px;letter-spacing:.34em}
@@ -46,10 +45,11 @@ p{margin:0}
 
 /* ---------- stage ---------- */
 #stage{position:relative;min-height:100svh;background:var(--wall);overflow:hidden;transition:background-color 1s var(--ease)}
-#stage[data-s=vf],#stage[data-s=shot]{background:#0F0C09}
+#stage[data-s=vf],#stage[data-s=shot]{background:var(--sand)}
 #frame{position:absolute;top:0;left:0;width:100%;height:100svh;z-index:2;background:var(--bone-50);
   transition:top 1s var(--ease),left 1s var(--ease),width 1s var(--ease),height 1s var(--ease),padding 1s var(--ease),box-shadow 1s var(--ease)}
-[data-s=vf] #frame,[data-s=shot] #frame{background:#0F0C09}
+[data-s=vf] #frame,[data-s=shot] #frame{background:var(--sand)}
+[data-s=out] #frame{opacity:0;transform:translateX(-8%) scale(.96);transition:opacity .5s ease,transform .65s var(--ease)}
 [data-s=print] #frame{box-shadow:var(--print)}
 .wob{position:relative;width:100%;height:100%;overflow:hidden}
 #shot{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:filter .38s ease,transform 1s var(--ease),opacity .4s}
@@ -63,7 +63,7 @@ p{margin:0}
 
 /* viewfinder overlay */
 #vf{position:absolute;top:0;left:0;right:0;height:100svh;z-index:3;pointer-events:none;color:var(--bone-50);opacity:0;transition:opacity .25s;
-  background:radial-gradient(ellipse at center,transparent 55%,rgba(10,8,6,.55) 100%)}
+  background:radial-gradient(ellipse at center,transparent 60%,rgba(34,28,21,.32) 100%);text-shadow:0 1px 8px rgba(34,28,21,.4)}
 [data-s=vf] #vf{opacity:1}
 .c{position:absolute;width:44px;height:44px;border:1.5px solid rgba(250,246,239,.8)}
 .c.tl{top:11%;left:6%;border-width:1.5px 0 0 1.5px}.c.tr{top:11%;right:6%;border-width:1.5px 1.5px 0 0}
@@ -159,7 +159,7 @@ fieldset input:focus-visible+span{outline:2px solid var(--sage);outline-offset:2
 .split .txt{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
 .split h2{font-size:clamp(36px,4vw,52px)}
 .quote{font:italic 400 clamp(22px,2.2vw,28px)/1.35 var(--serif);color:var(--sage-ink)}
-.about{background:var(--card)}
+.about{background:var(--bone-100)}
 .about figure img{aspect-ratio:4/5}
 @media(max-width:820px){.cons .wrap,.split,.split.rev{grid-template-columns:minmax(0,1fr)}.split.rev figure{order:-1}}
 .notes{text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
@@ -167,9 +167,9 @@ fieldset input:focus-visible+span{outline:2px solid var(--sage);outline-offset:2
 .notes form{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%;max-width:520px;margin-top:8px}
 .notes input{flex:1 1 240px;min-height:48px;padding:0 16px;font:16px var(--sans);color:var(--t-strong);background:var(--card);border:1px solid var(--line);border-radius:4px}
 #msg{font-size:14px;color:var(--sage-ink);min-height:1.6em}
-footer{background:#221C15;color:#D2C2A6;padding:56px var(--g)}
+footer{background:var(--sand);color:var(--bark);padding:56px var(--g)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;align-items:flex-end}
-footer .mark{color:var(--bone-50)}
+footer .mark{color:var(--ink)}
 footer nav{display:flex;flex-wrap:wrap;gap:24px;font-size:12px;letter-spacing:.22em;text-transform:uppercase}
 footer nav a{text-decoration:none}
 footer small{display:block;margin-top:10px;font-size:13px}
@@ -372,13 +372,16 @@ const blur=v=>im.style.filter=v?`blur(${v}px)`:'none';
 async function take(k,first){
   if(busy)return;busy=true;
   const p=P[k];
+  vf.classList.remove('lock');
   if(!first){
-    st.dataset.s='shot';full();
-    await wait(RM?0:1000);
-    await shutter(()=>{vf.classList.remove('lock');blur(18);st.dataset.s='vf'});
-  }else{vf.classList.remove('lock');blur(18)}
-  cur=k;readout(p);
-  await show(p.img);
+    // the print leaves the wall; the next scene fades in through the viewfinder
+    st.dataset.s='out';await wait(RM?0:650);
+    fr.style.transition='none';im.style.transition='none';fr.style.opacity=0;
+    blur(18);st.dataset.s='vf';full();
+    cur=k;readout(p);await show(p.img);
+    fr.offsetWidth;im.style.transition='';fr.style.transition='opacity .6s ease';fr.style.opacity=1;
+    await wait(RM?0:600);fr.style.transition='';
+  }else{blur(18);cur=k;readout(p);await show(p.img)}
   if(!RM){
     await wait(250);blur(6);await wait(380);blur(12);await wait(320);blur(0);await wait(420);
     vf.classList.add('lock');await wait(520);
