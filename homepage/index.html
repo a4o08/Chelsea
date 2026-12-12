@@ -13,8 +13,8 @@
   --bone-50:#FAF6EF;--bone-100:#F3ECE0;--sand:#E7DCC9;--khaki:#D2C2A6;--taupe:#8C7B63;--bark:#4E4232;--ink:#221C15;
   --sage-100:#E4E8DA;--sage-300:#B9C2A2;--sage:#8C9A73;--sage-700:#5C6948;--clay:#B57E5C;--clay-600:#9C674A;--ochre:#B8924B;
   --bg:var(--bone-50);--wall:var(--bone-100);--card:#FFFDF9;
-  --t-strong:light-dark(var(--ink),#F3ECE0);--t-body:light-dark(var(--bark),#D9CFBF);--t-muted:light-dark(var(--taupe),#A8987F);
-  --line:light-dark(rgba(52,44,34,.14),rgba(250,246,239,.14));--sage-band:light-dark(var(--sage-100),#262B1E);--sage-ink:light-dark(var(--sage-700),var(--sage-300));
+  --t-strong:var(--ink);--t-body:var(--bark);--t-muted:var(--taupe);
+  --line:rgba(52,44,34,.14);--sage-band:var(--sage-100);--sage-ink:var(--sage-700);
   --serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif;--script:'Parisienne','Snell Roundhand',cursive;
   --ease:cubic-bezier(.65,0,.35,1);--out:cubic-bezier(.22,1,.36,1);
   --shadow:0 2px 4px rgba(52,44,34,.08),0 18px 40px -12px rgba(52,44,34,.28);
@@ -33,8 +33,8 @@ p{margin:0}
 :focus-visible{outline:2px solid var(--sage);outline-offset:3px}
 
 /* ---------- header ---------- */
-.hd{position:absolute;inset:0 0 auto;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px var(--g);color:var(--t-strong);transition:color .8s var(--ease)}
-[data-s=vf] .hd,[data-s=shot] .hd{color:var(--bone-50);text-shadow:0 1px 12px rgba(34,28,21,.35)}
+.hd{position:absolute;inset:0 0 auto;z-index:6;transition:background .6s;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px var(--g);color:var(--ink)}
+[data-s=vf] .hd,[data-s=shot] .hd{background:linear-gradient(rgba(250,246,239,.82),rgba(250,246,239,0))}
 .mark{display:flex;align-items:baseline;gap:9px;text-decoration:none;white-space:nowrap}
 .mark b{font:400 34px/1 var(--script)}
 .mark span{font-size:11px;letter-spacing:.34em}
