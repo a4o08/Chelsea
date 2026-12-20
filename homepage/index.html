@@ -274,25 +274,45 @@ footer small{display:block;margin-top:10px;font-size:13px}
 
 <script>
 {
+/* Photos load straight from the WordPress media library. In the preview, where other sites are blocked, they fall back to local copies. */
+const BASE='https://chelsea.dream.press/wp-content/uploads/2026/12/',LOCAL='photos/';
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&!i.dataset.fb&&i.src.startsWith(BASE)){i.dataset.fb=1;i.src=LOCAL+i.src.slice(BASE.length)}},true);
 const X={
- af:{id:'east-africa',name:'East Africa',when:'May 2025',title:'From the Mara to Natron',where:'Kenya and Tanzania',intro:'Three weeks across five ecosystems, from lion country in the Maasai Mara to the soda flats where flamingos breed, with a day beside the rangers who guard Ngorongoro\u2019s black rhino.'},
- cr:{id:'costa-rica',name:'Costa Rica',when:'December 2025',title:'Life in the canopy',where:'Lowland rainforest',intro:'A rainforest where everything lives up high. Ten days of looking up, waiting for colour to move in the green.'}
+ ke:{id:'kenya',name:'Kenya',when:'2025',title:'Under Mount Kenya',where:'Kenya',intro:'Black rhino in the thicket, a calf only days old, flamingos on the soda lakes, and one elephant walking beneath the mountain.'},
+ sa:{id:'southern-africa',name:'Southern Africa',when:'May to September 2025',title:'Rivers and waterholes',where:'Southern Africa',intro:'A dry-season journey that kept bringing us back to water: hippos sparring in the shallows, elephant families in the shade, and a leopard close enough to count the whiskers.'},
+ cr:{id:'costa-rica',name:'Costa Rica',when:'December 2025',title:'Life in the canopy',where:'Costa Rica',intro:'A rainforest where everything lives up high. Days of looking up, waiting for colour to move in the green.'}
 };
+/* f: file in the media library · w,h: pixel size · hero: may open the homepage · fx,fy: focus point in the viewfinder (%) */
 const P=[
- {img:'photos/lion-pride.jpg',x:'af',t:'The Pride',sp:'Lion',pl:'Maasai Mara, Kenya',st:'Vulnerable',n:'We found them resting through the heat of the day and stayed until evening, when the pride began to stir.',fx:50,fy:52,ex:['1/1600','f/5.6','ISO 400','400mm'],print:300},
- {img:'photos/black-rhino.jpg',x:'af',t:'The Last Browsers',sp:'Black rhino',pl:'Ngorongoro, Tanzania',st:'Critically endangered',n:'About 6,500 black rhino remain in the wild. In the crater, each one is watched over by rangers, day and night.',fx:46,fy:48,ex:['1/1000','f/6.3','ISO 640','600mm'],print:280},
- {img:'photos/flamingos.jpg',x:'af',t:'Pink Procession',sp:'Lesser flamingo',pl:'Lake Natron, Tanzania',st:'Near threatened',n:'Most of the world\u2019s lesser flamingos are born on this one soda lake.',fx:54,fy:46,ex:['1/2500','f/8','ISO 320','500mm'],print:240},
- {img:'photos/elephants.jpg',x:'af',t:'Matriarch\u2019s Line',sp:'Savanna elephant',pl:'Amboseli, Kenya',st:'Endangered',n:'Herds walk routes their grandmothers taught them, corridors now cut by fences and farms.',fx:50,fy:50,ex:['1/800','f/7.1','ISO 500','200mm']},
- {img:'photos/superb-starling.jpg',x:'af',t:'Superb',sp:'Superb starling',pl:'Samburu, Kenya',st:'Least concern',n:'A bird of the dry bush, thriving where the land is left whole.',fx:50,fy:46,ex:['1/2000','f/6.3','ISO 400','600mm']},
- {img:'photos/keel-billed-toucan.jpg',x:'cr',t:'Rainbow Bill',sp:'Keel-billed toucan',pl:'Costa Rica',st:'Least concern',n:'Common for now, as long as the lowland forest stands.',fx:48,fy:44,ex:['1/500','f/5.6','ISO 1250','600mm'],print:220},
- {img:'photos/eyelash-viper.jpg',x:'cr',t:'Eyelash',sp:'Eyelash viper',pl:'Costa Rica',st:'Least concern',n:'A canopy specialist, coiled and still for hours. Where the forest goes, it goes.',fx:52,fy:48,ex:['1/250','f/4','ISO 1600','100mm']}
+ {f:'Photo-Sep-18-2025-16-31-38.webp',w:1418,h:1025,x:'sa',t:'Eye Contact',sp:'Leopard',hero:1,fx:50,fy:46,n:'She held our gaze for a long moment, then went back to the grass as if we had never been there.',print:320},
+ {f:'DSC01071-scaled.webp',w:2560,h:1707,x:'sa',t:'The Yawn',sp:'Lion',hero:1,fx:58,fy:45,n:'The end of a long afternoon of doing nothing at all, which is most of what lions do.',print:300},
+ {f:'CRW03460-scaled.webp',w:2560,h:1707,x:'ke',t:'Out of the Thicket',sp:'Black rhino',hero:1,fx:64,fy:48,n:'A black rhino stepping out of cover for a few minutes. Every one of them here is watched over by rangers.',print:280},
+ {f:'CRW02139-scaled.webp',w:2560,h:1707,x:'ke',t:'Pink Procession',sp:'Lesser flamingo',hero:1,fx:52,fy:40,n:'A line of flamingos walking the shallows, every step doubled in the water.',print:260},
+ {f:'CRW02100-scaled.webp',w:2560,h:1707,x:'ke',t:'Reflection in Flight',sp:'Lesser flamingo',hero:1,fx:48,fy:32,n:'One bird lifting off low over the lake, close enough to its reflection to touch.'},
+ {f:'CRW01703-scaled.webp',w:2560,h:1706,x:'ke',t:'First Days',sp:'Elephant and newborn calf',hero:1,fx:46,fy:56,n:'A calf only days old, staying close enough to touch its mother with every step.'},
+ {f:'CRW05137.webp',w:5213,h:7820,x:'ke',t:'Under the Mountain',sp:'Elephant',pl:'Mount Kenya',n:'The clouds opened for a few minutes and the mountain appeared behind him.',print:340},
+ {f:'CRW05061-scaled.webp',w:2560,h:1707,x:'ke',t:'The Youngest',sp:'Elephant calf',hero:1,fx:42,fy:50,n:'Still learning what a trunk is for.'},
+ {f:'CRW01635-scaled.webp',w:2560,h:1707,x:'ke',t:'Superb',sp:'Superb starling',hero:1,fx:36,fy:28,n:'Common, loud and impossible to ignore, perched on the one acacia that would hold still.'},
+ {f:'Photo-Sep-28-2025-15-32-33-scaled.webp',w:2560,h:1706,x:'sa',t:'The Long Way Down',sp:'Giraffe',hero:1,fx:50,fy:58,n:'Drinking is the most awkward, most exposed thing a giraffe does all day.',print:280},
+ {f:'Photo-May-20-2025-08-31-33.webp',w:1836,h:1674,x:'sa',t:'Open Argument',sp:'Hippopotamus',n:'Two bulls settling who owns this stretch of river, mostly with their mouths.'},
+ {f:'Photo-May-20-2025-17-11-46-scaled.webp',w:2560,h:2234,x:'sa',t:'In the Shade',sp:'Elephant family',hero:1,fx:48,fy:56,n:'The whole family waiting out the heat under one tree.'},
+ {f:'DSC02230-scaled.webp',w:1707,h:2560,x:'sa',t:'Still Water',sp:'Elephant',n:'An elephant drinking at a waterhole, mirrored almost perfectly.'},
+ {f:'Photo-Sep-04-2025-15-46-13-scaled.webp',w:2560,h:2477,x:'sa',t:'Mid-air',sp:'Little bee-eaters',n:'One bird on the branch, one about to land on it.'},
+ {f:'DSC07369-scaled.webp',w:2560,h:1707,x:'sa',t:'Iridescence',sp:'Sunbird',hero:1,fx:62,fy:28,n:'Green, blue and red, depending on where the light hits.'},
+ {f:'Photo-Dec-27-2025-06-58-50-scaled.webp',w:2560,h:1706,x:'cr',t:'Rainbow Bill',sp:'Keel-billed toucan',hero:1,fx:48,fy:30,n:'Wings open for balance on a mossy branch, just after sunrise.',print:240},
+ {f:'Photo-Dec-27-2025-06-53-34-scaled.webp',w:2560,h:1707,x:'cr',t:'Two of a Kind',sp:'Keel-billed toucans',hero:1,fx:38,fy:52,n:'A pair sharing one branch, a few minutes before the light went flat.'},
+ {f:'Photo-Dec-27-2025-10-20-44-scaled.webp',w:2560,h:1707,x:'cr',t:'Eyelash',sp:'Eyelash viper',hero:1,fx:42,fy:34,n:'Coiled in the moss and perfectly still. Finding her took a local guide and a lot of patience.',print:240},
+ {f:'Photo-Dec-27-2025-10-20-07-scaled.webp',w:2560,h:1707,x:'cr',t:'Gold Scales',sp:'Eyelash viper',n:'The same snake, close enough to see the scales above her eye.'},
+ {f:'Photo-Dec-27-2025-11-07-44-scaled.webp',w:2560,h:1707,x:'cr',t:'Red Eyes',sp:'Red-eyed tree frog',hero:1,fx:58,fy:28,n:'Out on a red stem, every colour turned up as far as it goes.',print:220}
 ];
+const src=p=>BASE+p.f;
+const EX=[['1/1600','f/5.6','ISO 400','400mm'],['1/1000','f/6.3','ISO 640','600mm'],['1/500','f/4','ISO 1250','200mm']];
 const $=s=>document.querySelector(s);
 const st=$('#stage'),fr=$('#frame'),im=$('#shot'),vf=$('#vf'),box=$('#box'),af=$('#af'),sv=$('#iris');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const cur=Math.floor(Math.random()*P.length);
+const H=P.filter(p=>p.hero),cur=P.indexOf(H[Math.floor(Math.random()*H.length)]);
 let ratio=1.5;
 
 /* hero geometry */
@@ -332,16 +352,16 @@ const blur=v=>im.style.filter=v?`blur(${v}px)`:'none';
 /* played once on landing, for one randomly chosen photograph */
 async function land(){
   const p=P[cur],x=X[p.x];
-  ['#ss','#ap','#iso','#fl'].forEach((s,k)=>$(s).textContent=p.ex[k]);
+  ['#ss','#ap','#iso','#fl'].forEach((s,k)=>$(s).textContent=EX[cur%3][k]);
   af.style.left=p.fx+'%';af.style.top=p.fy+'%';
-  blur(18);im.src=p.img;im.alt=`${p.sp}, ${p.pl}`;
-  try{await im.decode()}catch(e){}
+  blur(18);im.alt=`${p.sp}, ${p.pl||x.name}`;im.dataset.fb=1;im.src=src(p);
+  try{await im.decode()}catch(e){im.src=LOCAL+p.f;try{await im.decode()}catch(e){}}
   ratio=(im.naturalWidth/im.naturalHeight)||1.5;
   if(!RM){await wait(250);blur(6);await wait(380);blur(12);await wait(320);blur(0);await wait(420);vf.classList.add('lock');await wait(520)}else blur(0);
   await shutter(()=>{st.dataset.s='shot'});
   $('#ex').textContent=`From the field · ${x.name}, ${x.when}`;
   $('#t').textContent=p.t;
-  $('#sp').textContent=`${p.sp} · ${p.pl}`;
+  $('#sp').textContent=`${p.sp} · ${p.pl||x.name}`;
   $('#note').textContent=p.n;
   $('#go').textContent=`Explore the ${x.name} journey`;$('#go').onclick=()=>pick(p.x);
   await wait(RM?0:500);
@@ -350,15 +370,14 @@ async function land(){
 
 /* journeys: slide-mount selector, then the chosen journey's photographs, uncropped */
 const keys=Object.keys(X);
-$('#mounts').innerHTML=keys.map(k=>{const x=X[k],c=P.find(p=>p.x===k&&p!==P[cur])||P.find(p=>p.x===k);
-  return `<button class="mount" data-k="${k}" aria-pressed="false"><span class="win"><img src="${c.img}" alt="" loading="lazy"></span><b>${esc(x.name)}</b><small>${esc(x.when)}</small></button>`}).join('');
+$('#mounts').innerHTML=keys.map(k=>{const x=X[k],c=P.find(p=>p.x===k&&p.hero&&p!==P[cur]);
+  return `<button class="mount" data-k="${k}" aria-pressed="false"><span class="win"><img src="${src(c)}" alt="" loading="lazy"></span><b>${esc(x.name)}</b><small>${esc(x.when)}</small></button>`}).join('');
 function pick(k){
   const x=X[k],ps=P.filter(p=>p.x===k).sort((a,b)=>(b===P[cur])-(a===P[cur]));
   document.querySelectorAll('.mount').forEach(m=>m.setAttribute('aria-pressed',m.dataset.k===k));
   $('#journey').innerHTML=`<div class="jhead"><div><p class="lab">${esc(x.where)} · ${esc(x.when)}</p><h3>${esc(x.title)}</h3></div>
     <div class="txt"><p>${esc(x.intro)}</p><div class="meta"><span>${ps.length} photographs</span><span>${ps.filter(p=>p.print).length} available as prints</span></div><a class="btn out" href="#journeys">Read the full story</a></div></div>
-    <div class="just">${ps.map(p=>`<figure><img src="${p.img}" alt="${esc(p.sp)}, ${esc(p.pl)}" loading="lazy"><figcaption><b>${esc(p.t)}</b><span>${esc(p.sp)} · ${esc(p.pl)}</span></figcaption></figure>`).join('')}</div>`;
-  /* size each photo by its own proportions so rows fill without cropping */
+    <div class="just">${ps.map(p=>`<figure style="flex:${(p.w/p.h).toFixed(3)} 1 ${Math.round(p.w/p.h*300)}px"><img src="${src(p)}" width="${p.w}" height="${p.h}" alt="${esc(p.sp)}, ${esc(p.pl||x.name)}" loading="lazy"><figcaption><b>${esc(p.t)}</b><span>${esc(p.sp)} · ${esc(p.pl||x.name)}</span></figcaption></figure>`).join('')}</div>`;
   document.querySelectorAll('.just img').forEach(i=>{const fit=()=>{const r=i.naturalWidth/i.naturalHeight;if(r)i.parentNode.style.flex=`${r} 1 ${Math.round(r*300)}px`};i.complete?fit():i.onload=fit});
 }
 $('#mounts').onclick=e=>{const b=e.target.closest('.mount');if(b)pick(b.dataset.k)};
@@ -366,7 +385,7 @@ pick(P[cur].x);
 
 /* prints: large uncropped slides */
 const rail=$('#rail');
-rail.innerHTML=P.filter(p=>p.print).map(p=>`<figure class="slide"><div class="pic"><img src="${p.img}" alt="${esc(p.t)}: ${esc(p.sp)}, ${esc(p.pl)}" loading="lazy"></div><figcaption><div><h3>${esc(p.t)}</h3><p>${esc(p.sp)} · ${esc(p.pl)}</p></div><div class="price">From $${p.print}<a href="#prints">View print</a></div></figcaption></figure>`).join('');
+rail.innerHTML=P.filter(p=>p.print).map(p=>`<figure class="slide"><div class="pic"><img src="${src(p)}" width="${p.w}" height="${p.h}" alt="${esc(p.t)}: ${esc(p.sp)}, ${esc(p.pl||X[p.x].name)}" loading="lazy"></div><figcaption><div><h3>${esc(p.t)}</h3><p>${esc(p.sp)} · ${esc(p.pl||X[p.x].name)}</p></div><div class="price">From $${p.print}<a href="#prints">View print</a></div></figcaption></figure>`).join('');
 function step(d){
   const sl=[...rail.children],pad=parseFloat(getComputedStyle(rail).paddingLeft),r0=rail.getBoundingClientRect().left;
   const pos=sl.map(e=>e.getBoundingClientRect().left-r0+rail.scrollLeft-pad);
