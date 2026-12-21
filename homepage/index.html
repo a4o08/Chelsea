@@ -45,7 +45,7 @@ p{margin:0}
 .hd nav{display:flex;gap:clamp(16px,2.6vw,36px);font-size:12px;letter-spacing:.22em;text-transform:uppercase}
 .hd nav a{text-decoration:none;padding:12px 0}
 .hd nav a:hover{text-decoration:underline;text-underline-offset:6px}
-@media(max-width:860px){.hd nav a:not(.keep){display:none}.mark b{font-size:28px}.hd{padding-block:16px}}
+@media(max-width:860px){.hd nav a:not(.keep){display:none}.mark{flex-direction:column;align-items:flex-start;gap:3px}.mark b{font-size:28px;padding-right:.3em}.mark span{font-size:10px}.hd{padding-block:16px}}
 
 /* hero stage */
 #stage{position:relative;min-height:100svh;background:var(--wall);overflow:hidden;transition:background-color 1s var(--ease)}
